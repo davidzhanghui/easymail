@@ -1,5 +1,5 @@
 #!/bin/bash
-# EasyMail · 迷你邮件 一键打包：检查 → release 编译（arm64 + x86_64 通用二进制）→ 组装 .app（有 EasyMail Dev 证书则用它签名，否则 ad-hoc）→ DMG。
+# EasyMail · 迷你邮件 一键打包：检查 → release 编译（arm64 + x86_64 通用二进制）→ 组装 .app（优先用 ShuLan App Signing 证书签名，否则 ad-hoc）→ DMG。
 #
 # 用法：scripts/build.sh [选项]
 #   --fast        跳过 scripts/check.sh，只编译打包
@@ -129,18 +129,33 @@ cat >"$APP/Contents/Info.plist" <<PLIST
 </plist>
 PLIST
 
-# 优先用本机自签名证书「EasyMail Dev」：身份固定，TCC 授权不会因重新编译而失效；
-# 没有这张证书（例如 CI）则回退 ad-hoc 签名（每次构建 cdhash 都变）。
-SIGN_ID="-"
-# 不加 -v：自签名证书没被系统「信任」时会标 NOT_TRUSTED，但 codesign 照样能用它签名
-if security find-identity -p codesigning 2>/dev/null | grep -q "EasyMail Dev"; then
-  SIGN_ID="EasyMail Dev"
-  step "签名（自签名证书 EasyMail Dev）"
+# 签名优先级：
+# 1) 显式指定 CODESIGN_IDENTITY（CI 发版通过临时钥匙串传入 SHA-1 指纹，或本地手动指定）
+# 2) 本地钥匙串中已信任的统一证书 "ShuLan App Signing"（身份固定，跨版本不掉 TCC 授权）
+# 3) 回退 ad-hoc 签名（当 REQUIRE_CODESIGN=1 时禁止回退，防止 CI 静默产出 ad-hoc 包）
+CODESIGN_ARGS=(--force --deep)
+[ -n "${CODESIGN_KEYCHAIN:-}" ] && CODESIGN_ARGS+=(--keychain "$CODESIGN_KEYCHAIN")
+
+if [ -n "${CODESIGN_IDENTITY:-}" ]; then
+  SIGN_ID="$CODESIGN_IDENTITY"
+  step "签名（指定证书 ${SIGN_ID}）"
+elif [ "${REQUIRE_CODESIGN:-0}" = "1" ]; then
+  fail "REQUIRE_CODESIGN=1 但未设置 CODESIGN_IDENTITY"
+elif security find-identity -v -p codesigning 2>/dev/null | grep -q '"ShuLan App Signing"'; then
+  SIGN_ID="ShuLan App Signing"
+  step "签名（统一证书 ShuLan App Signing）"
 else
-  step "签名（ad-hoc；本机可建「EasyMail Dev」证书以固定签名身份）"
+  SIGN_ID="-"
+  step "签名（ad-hoc；本机可导入「ShuLan App Signing」证书以固定签名身份）"
 fi
-codesign --force --deep --sign "$SIGN_ID" "$APP" >/dev/null 2>&1 || fail "签名失败（证书 ${SIGN_ID}）"
-codesign --verify "$APP" || fail "签名校验失败"
+codesign "${CODESIGN_ARGS[@]}" --sign "$SIGN_ID" "$APP" >/dev/null 2>&1 || fail "签名失败（证书 ${SIGN_ID}）"
+codesign --verify --deep --strict "$APP" || fail "签名校验失败"
+if [ "${REQUIRE_CODESIGN:-0}" = "1" ]; then
+  req=$(codesign -d -r - "$APP" 2>&1)
+  if echo "$req" | grep -q "cdhash" || ! echo "$req" | grep -q 'identifier "app.easymail"'; then
+    fail "签名结果未绑定固定证书，拒绝发版: $req"
+  fi
+fi
 
 if [ "$DMG" = 1 ]; then
   step "制作 DMG"

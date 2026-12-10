@@ -54,10 +54,61 @@ jobs:
           EASYMAIL_REQUIRE_GREENMAIL: "1"
         run: scripts/check.sh --no-ui
 
+      - name: 导入代码签名证书
+        env:
+          CODESIGN_CERT_P12_BASE64: ${{ secrets.CODESIGN_CERT_P12_BASE64 }}
+          CODESIGN_CERT_PASSWORD: ${{ secrets.CODESIGN_CERT_PASSWORD }}
+        run: |
+          if [ -z "$CODESIGN_CERT_P12_BASE64" ] || [ -z "$CODESIGN_CERT_PASSWORD" ]; then
+            echo "::error::Missing CODESIGN_CERT_P12_BASE64 or CODESIGN_CERT_PASSWORD secret"
+            exit 1
+          fi
+          CERT_PATH="$RUNNER_TEMP/easymail-codesign.p12"
+          KEYCHAIN_PATH="$RUNNER_TEMP/easymail-signing.keychain-db"
+          KEYCHAIN_PASS=$(openssl rand -hex 24)
+
+          printf '%s' "$CODESIGN_CERT_P12_BASE64" | tr -d '[:space:]' | base64 -D > "$CERT_PATH"
+          chmod 600 "$CERT_PATH"
+
+          security create-keychain -p "$KEYCHAIN_PASS" "$KEYCHAIN_PATH"
+          security set-keychain-settings -lut 21600 "$KEYCHAIN_PATH"
+          security unlock-keychain -p "$KEYCHAIN_PASS" "$KEYCHAIN_PATH"
+          security import "$CERT_PATH" -P "$CODESIGN_CERT_PASSWORD" -A -t cert -f pkcs12 -k "$KEYCHAIN_PATH"
+          security set-key-partition-list -S apple-tool:,apple:,codesign: -s -k "$KEYCHAIN_PASS" "$KEYCHAIN_PATH" >/dev/null
+
+          KEYCHAINS=("$KEYCHAIN_PATH")
+          while IFS= read -r kc; do
+            [ -n "$kc" ] && KEYCHAINS+=("$kc")
+          done < <(security list-keychains -d user | awk -F'"' '/"/{print $2}')
+          security list-keychains -d user -s "${KEYCHAINS[@]}"
+
+          IDENTITY_HASH=$(security find-identity -p codesigning "$KEYCHAIN_PATH" | awk '/^[[:space:]]*[0-9]+\)/ {print $2; exit}')
+          if [ -z "$IDENTITY_HASH" ]; then
+            echo "::error::No code signing identity found in imported .p12"
+            security find-identity -p codesigning "$KEYCHAIN_PATH"
+            exit 1
+          fi
+          echo "CODESIGN_IDENTITY=$IDENTITY_HASH" >> "$GITHUB_ENV"
+          echo "CODESIGN_KEYCHAIN=$KEYCHAIN_PATH" >> "$GITHUB_ENV"
+          echo "Imported signing identity: $IDENTITY_HASH"
+          rm -f "$CERT_PATH"
+
       - name: 打包（通用二进制 DMG）
+        env:
+          REQUIRE_CODESIGN: "1"
         run: |
           scripts/build.sh --fast
+          codesign -dv --verbose=2 "dist/迷你邮件.app" 2>&1
+          codesign -d -r - "dist/迷你邮件.app" 2>&1
           cd dist && shasum -a 256 EasyMail-*.dmg > SHA256SUMS.txt && cat SHA256SUMS.txt
+
+      - name: 清理临时签名钥匙串
+        if: always()
+        run: |
+          rm -f "$RUNNER_TEMP/easymail-codesign.p12"
+          if [ -n "${CODESIGN_KEYCHAIN:-}" ] && [ -f "$CODESIGN_KEYCHAIN" ]; then
+            security delete-keychain "$CODESIGN_KEYCHAIN" || true
+          fi
 
       - name: 签名更新清单（Ed25519，应用内自动更新用）
         env:
