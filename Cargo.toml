@@ -1,9 +1,9 @@
 [package]
 name = "easymail"
-version = "1.2.0"
+version = "1.2.1"
 edition = "2021"
 license = "MIT"
-description = "EasyMail · 迷你邮件 —— 本地优先的多账号邮件客户端与归档工具（Rust + GPUI，macOS）"
+description = "EasyMail · 轻邮 —— 本地优先的多账号邮件客户端与归档工具（Rust + GPUI，macOS）"
 default-run = "easymail"
 repository = "https://github.com/davidzhanghui/easymail"
 homepage = "https://davidzhanghui.github.io/easymail/"

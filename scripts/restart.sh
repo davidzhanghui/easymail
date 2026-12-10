@@ -1,5 +1,5 @@
 #!/bin/bash
-# 重启迷你邮件（开发用）：退出在跑的实例 →（默认）debug 增量构建 → 启动开发副本 dist/迷你邮件.app
+# 重启轻邮（开发用）：退出在跑的实例 →（默认）debug 增量构建 → 启动开发副本 dist/轻邮.app
 #
 # 用法：scripts/restart.sh [选项]
 #   -n, --no-build   不构建，只重启（没改代码时用）
@@ -10,7 +10,7 @@
 set -euo pipefail
 cd "$(dirname "$0")/.."
 
-APP="dist/迷你邮件.app"
+APP="dist/轻邮.app"
 BIN="$APP/Contents/MacOS/EasyMail"
 BUILD=1 FG=0
 for arg in "$@"; do
@@ -25,7 +25,7 @@ done
 # 1) 退出旧实例：打包版（进程名 EasyMail）与 cargo run 起的 target/*/easymail 都算，避免两个实例抢同一个数据库
 running() { pgrep -x EasyMail || pgrep -f "/target/[^ ]*/easymail( |$)" || true; }
 if [ -n "$(running)" ]; then
-  echo "▸ 退出正在运行的迷你邮件…"
+  echo "▸ 退出正在运行的轻邮…"
   osascript -e 'quit app id "app.easymail"' >/dev/null 2>&1 || true
   for _ in $(seq 1 30); do [ -z "$(running)" ] && break; sleep 0.1; done
   if [ -n "$(running)" ]; then
@@ -48,7 +48,7 @@ fi
 open "$APP"
 for _ in $(seq 1 50); do
   pid=$(pgrep -x EasyMail || true)
-  [ -n "$pid" ] && { echo "✔ 迷你邮件已启动（pid ${pid}）"; exit 0; }
+  [ -n "$pid" ] && { echo "✔ 轻邮已启动（pid ${pid}）"; exit 0; }
   sleep 0.1
 done
 echo "启动后没等到进程，改用 scripts/restart.sh --fg 看日志" >&2

@@ -4,6 +4,12 @@
 
 ## [Unreleased]
 
+## [1.2.1]
+
+### 品牌升级
+- 中文名称统一升级为「轻邮」（`EasyMail · 轻邮`），同步更新 `.app` 包名、文档、双语落地页与 1080p 宣传视频。
+- 保留 `app.easymail` Bundle ID 与 `~/Library/Application Support/EasyMail/data` 数据目录，老版本平滑无缝升级。
+
 ## [1.2.0]
 
 ### 新增

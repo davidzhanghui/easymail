@@ -214,7 +214,7 @@ fn inbox() -> Vec<Mail> {
         Mail {
             from: "Figma <team@figma.example.com>",
             to: ME,
-            subject: "许可 邀请你编辑「迷你邮件 · 设计稿」",
+            subject: "许可 邀请你编辑「轻邮 · 设计稿」",
             ago: 60 * 96,
             flags: "\\Seen",
             html: None,

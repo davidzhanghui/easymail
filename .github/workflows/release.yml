@@ -98,8 +98,8 @@ jobs:
           REQUIRE_CODESIGN: "1"
         run: |
           scripts/build.sh --fast
-          codesign -dv --verbose=2 "dist/迷你邮件.app" 2>&1
-          codesign -d -r - "dist/迷你邮件.app" 2>&1
+          codesign -dv --verbose=2 "dist/轻邮.app" 2>&1
+          codesign -d -r - "dist/轻邮.app" 2>&1
           cd dist && shasum -a 256 EasyMail-*.dmg > SHA256SUMS.txt && cat SHA256SUMS.txt
 
       - name: 清理临时签名钥匙串
@@ -137,13 +137,13 @@ jobs:
 
           ## 安装 | Install
 
-          **中文**：打开 dmg，把「迷你邮件.app」拖入「应用程序」。本应用未经 Apple 公证，首次打开若提示「已损坏，无法打开」，在终端执行一次：
+          **中文**：打开 dmg，把「轻邮.app」拖入「应用程序」。本应用未经 Apple 公证，首次打开若提示「已损坏，无法打开」，在终端执行一次：
 
           ```bash
-          xattr -cr /Applications/迷你邮件.app
+          xattr -cr /Applications/轻邮.app
           ```
 
-          **English**: Open the dmg and drag `迷你邮件.app` into Applications. The app is not notarized; if macOS reports it as "damaged", run the command above once in Terminal.
+          **English**: Open the dmg and drag `轻邮.app` into Applications. The app is not notarized; if macOS reports it as "damaged", run the command above once in Terminal.
           MD
           awk -v h="## [${RELEASE_TAG#v}]" 'index($0,h)==1{f=1;next} f&&/^## \[/{exit} f' CHANGELOG.md > changes.md
           if [ -s changes.md ]; then printf '\n## 更新内容 | Changes\n\n' >> notes.md; cat changes.md >> notes.md; fi
@@ -156,4 +156,4 @@ jobs:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
           gh release create "$RELEASE_TAG" dist/EasyMail-*.dmg dist/SHA256SUMS.txt* \
-            -R "$GITHUB_REPOSITORY" --title "EasyMail $RELEASE_TAG" --notes-file notes.md
+            -R "$GITHUB_REPOSITORY" --title "EasyMail · 轻邮 $RELEASE_TAG" --notes-file notes.md

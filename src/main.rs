@@ -1,4 +1,4 @@
-//! EasyMail · 迷你邮件 —— 本地优先的多账号邮件客户端（Rust + GPUI，macOS）。
+//! EasyMail · 轻邮 —— 本地优先的多账号邮件客户端（Rust + GPUI，macOS）。
 
 use easymail::core::config::{default_data_dir, APP_NAME, BUNDLE_ID};
 use easymail::core::db::Store;

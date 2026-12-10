@@ -397,7 +397,7 @@ pub async fn export(eng: Engine, p: ListParams, kind: ExportKind, dest: PathBuf,
             std::fs::write(
                 dir.join("README.txt"),
                 format!(
-                    "EasyMail · 迷你邮件 导出\n时间：{}\n邮件数：{}{skipped}\n\n整个目录是标准 maildir（cur/ new/ tmp/），可直接用支持 maildir 的客户端打开；\ncur/ 里每个文件都是一封完整的 RFC 822 邮件（可改扩展名为 .eml 单独打开）。index.csv 是元数据索引。\n",
+                    "EasyMail · 轻邮 导出\n时间：{}\n邮件数：{}{skipped}\n\n整个目录是标准 maildir（cur/ new/ tmp/），可直接用支持 maildir 的客户端打开；\ncur/ 里每个文件都是一封完整的 RFC 822 邮件（可改扩展名为 .eml 单独打开）。index.csv 是元数据索引。\n",
                     Local::now().format("%Y/%m/%d %H:%M:%S"),
                     st.written
                 ),

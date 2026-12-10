@@ -88,7 +88,7 @@ pub fn backup(store: &Store, parent: &Path) -> Result<BackupReport> {
     }
     rep.verified = rep.problems.is_empty();
     let report = format!(
-        "EasyMail · 迷你邮件 备份校验报告\n时间：{}\n版本：{}\n\n邮件总数：{}\n已缓存正文：{}\n复制的正文文件：{}\n缺失的正文文件：{}\n总大小：{:.1} MB\n结论：{}\n{}\n\n说明：\n- easymail.db 是数据库快照，eml/ 是每封邮件的完整原文（RFC 822，可单独用任何邮件客户端打开）。\n- master.key 是凭据加密密钥：备份里含有加密后的账号密码 / 令牌，请像保管密码一样保管这个目录。\n- 恢复：退出 EasyMail，把整个目录里的文件复制到 ~/Library/Application Support/EasyMail/data/ 覆盖即可。\n- 未缓存正文的邮件只备份了信封（主题、发件人等），正文仍在服务器上。\n",
+        "EasyMail · 轻邮 备份校验报告\n时间：{}\n版本：{}\n\n邮件总数：{}\n已缓存正文：{}\n复制的正文文件：{}\n缺失的正文文件：{}\n总大小：{:.1} MB\n结论：{}\n{}\n\n说明：\n- easymail.db 是数据库快照，eml/ 是每封邮件的完整原文（RFC 822，可单独用任何邮件客户端打开）。\n- master.key 是凭据加密密钥：备份里含有加密后的账号密码 / 令牌，请像保管密码一样保管这个目录。\n- 恢复：退出 EasyMail，把整个目录里的文件复制到 ~/Library/Application Support/EasyMail/data/ 覆盖即可。\n- 未缓存正文的邮件只备份了信封（主题、发件人等），正文仍在服务器上。\n",
         chrono::Local::now().format("%Y/%m/%d %H:%M:%S"),
         super::config::VERSION,
         rep.messages,
@@ -349,7 +349,7 @@ pub async fn reconcile(eng: Engine, account_id: i64, only_folder: Option<i64>) -
     }
     let complete = out.iter().all(|f| f.missing_n == 0);
     let mut lines = vec![
-        "EasyMail · 迷你邮件 逐封对账报告".into(),
+        "EasyMail · 轻邮 逐封对账报告".into(),
         format!("时间：{}", chrono::Local::now().format("%Y/%m/%d %H:%M:%S")),
         format!("版本：{}", super::config::VERSION),
         format!("账号：{email}"),

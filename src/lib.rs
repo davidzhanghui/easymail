@@ -1,4 +1,4 @@
-//! EasyMail · 迷你邮件
+//! EasyMail · 轻邮
 pub mod core;
 pub mod editor;
 pub mod i18n;

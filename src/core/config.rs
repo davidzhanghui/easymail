@@ -3,7 +3,7 @@
 use serde::{Deserialize, Serialize};
 use std::path::PathBuf;
 
-pub const APP_NAME: &str = "迷你邮件";
+pub const APP_NAME: &str = "轻邮";
 pub const APP_NAME_EN: &str = "EasyMail";
 pub const VERSION: &str = env!("CARGO_PKG_VERSION");
 pub const BUNDLE_ID: &str = "app.easymail";

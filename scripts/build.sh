@@ -1,16 +1,16 @@
 #!/bin/bash
-# EasyMail · 迷你邮件 一键打包：检查 → release 编译（arm64 + x86_64 通用二进制）→ 组装 .app（优先用 ShuLan App Signing 证书签名，否则 ad-hoc）→ DMG。
+# EasyMail · 轻邮 一键打包：检查 → release 编译（arm64 + x86_64 通用二进制）→ 组装 .app（优先用 ShuLan App Signing 证书签名，否则 ad-hoc）→ DMG。
 #
 # 用法：scripts/build.sh [选项]
 #   --fast        跳过 scripts/check.sh，只编译打包
 #   --native      只编译本机架构（更快，不做通用二进制）
 #   --dev         正式包里保留开发功能（EASYMAIL_SCRIPT 脚本测试）
-#   --no-dmg      只生成 dist/迷你邮件.app
+#   --no-dmg      只生成 dist/轻邮.app
 #   --debug       开发构建：debug 编译、本机架构、跳过检查、不打 DMG、保留开发功能（scripts/restart.sh 用）
 #   --run         打包后启动（已在运行的实例先退出）
 #   -h, --help    显示本帮助
 #
-# 产物：dist/迷你邮件.app、dist/EasyMail-<版本>.dmg（通用二进制，同时支持 Apple Silicon 与 Intel）
+# 产物：dist/轻邮.app、dist/EasyMail-<版本>.dmg（通用二进制，同时支持 Apple Silicon 与 Intel）
 set -euo pipefail
 cd "$(dirname "$0")/.."
 
@@ -60,7 +60,7 @@ fi
 printf '  macOS %s · %s · cargo: %s\n' "$(sw_vers -productVersion)" "$(uname -m)" "$CARGO"
 
 VERSION=$(grep -m1 '^version' Cargo.toml | cut -d'"' -f2)
-NAME="迷你邮件"
+NAME="轻邮"
 APP="dist/${NAME}.app"
 FEATURES=(--no-default-features)
 [ "$DEV" = 1 ] && FEATURES=()
@@ -124,7 +124,7 @@ cat >"$APP/Contents/Info.plist" <<PLIST
   <key>LSApplicationCategoryType</key><string>public.app-category.productivity</string>
   <key>NSHighResolutionCapable</key><true/>
   <key>NSSupportsAutomaticGraphicsSwitching</key><true/>
-  <key>NSHumanReadableCopyright</key><string>EasyMail · 迷你邮件 —— 本地优先的多账号邮件客户端</string>
+  <key>NSHumanReadableCopyright</key><string>EasyMail · 轻邮 —— 本地优先的多账号邮件客户端</string>
 </dict>
 </plist>
 PLIST
@@ -174,7 +174,7 @@ du -sh "$APP" | sed 's/^/  /'
 
 if [ "$RUN" = 1 ]; then
   if pgrep -x EasyMail >/dev/null; then
-    echo "  迷你邮件正在运行，先退出旧进程"
+    echo "  轻邮正在运行，先退出旧进程"
     osascript -e 'quit app id "app.easymail"' >/dev/null 2>&1 || true
     for _ in 1 2 3 4 5 6 7 8 9 10; do pgrep -x EasyMail >/dev/null || break; sleep 0.5; done
     pkill -x EasyMail 2>/dev/null || true
