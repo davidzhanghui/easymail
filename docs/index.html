@@ -163,15 +163,6 @@
   pre { background:var(--panel2); border:1px solid var(--border); border-radius:10px; padding:14px 16px; overflow-x:auto; font-family:var(--mono); font-size:13px; line-height:1.6; margin:12px 0 0; }
   pre code { background:none; padding:0; }
 
-  .family-grid { display:grid; grid-template-columns:repeat(auto-fit, minmax(260px, 1fr)); gap:16px; }
-  .family-card { display:flex; flex-direction:column; gap:6px; padding:20px 22px; border-radius:14px; border:1px solid var(--border); background:var(--panel); text-decoration:none; transition:border-color .15s, transform .15s; }
-  .family-card:hover { border-color:var(--accent); transform:translateY(-2px); }
-  .family-card.current { border-color:var(--accent); background:var(--accent-soft); }
-  .family-card .top { display:flex; justify-content:space-between; align-items:center; font-weight:700; font-size:16px; }
-  .family-card .badge { font-family:var(--mono); font-size:11.5px; padding:2px 8px; border-radius:99px; background:var(--panel2); border:1px solid var(--border); color:var(--muted); }
-  .family-card.current .badge { background:var(--accent); color:var(--on-accent); border-color:var(--accent); }
-  .family-card p { margin:0; font-size:13.5px; color:var(--ink2); }
-
   footer { padding:40px 0 56px; border-top:1px solid var(--border); color:var(--muted); font-size:14px; }
   footer .wrap { display:flex; gap:16px; flex-wrap:wrap; align-items:center; }
   footer .links { margin-left:auto; display:flex; gap:18px; flex-wrap:wrap; }
@@ -189,7 +180,7 @@
       <a class="opt" href="#features" data-i18n="nav_features">功能</a>
       <a class="opt" href="#privacy" data-i18n="nav_privacy">隐私</a>
       <a class="opt" href="#install" data-i18n="nav_install">安装</a>
-      <a class="opt" href="#family" data-i18n="nav_family">轻系列</a>
+      <a class="opt" href="https://davidzhanghui.github.io/easy-series/" target="_blank" rel="noopener" data-i18n="nav_family">轻系列</a>
       <a class="opt" href="https://github.com/davidzhanghui/easymail">GitHub</a>
       <button class="ctrl-btn" id="lang-toggle" type="button" aria-label="Switch language">EN</button>
       <button class="ctrl-btn" id="tt" type="button" aria-label="切换深浅色">
@@ -422,41 +413,6 @@ scripts/build.sh       # 打包 dist/轻邮.app 与 DMG</code></pre>
   </div>
 </section>
 
-<section id="family" class="alt">
-  <div class="wrap">
-    <div class="center">
-      <h2 data-i18n="fam_title">「轻系列」家族</h2>
-      <p class="sub" data-i18n="fam_sub">同样克制、本地优先、原生打磨的开源桌面工具系列。</p>
-    </div>
-    <div class="family-grid">
-      <a class="family-card" href="https://github.com/davidzhanghui/easylib">
-        <div class="top"><span>EasyLib · 轻阅</span><span class="badge">eBook</span></div>
-        <p data-i18n="fam_easylib">本地优先的电子书阅读与书库管理工具</p>
-      </a>
-      <a class="family-card" href="https://github.com/davidzhanghui/easygame">
-        <div class="top"><span>EasyGame · 轻游</span><span class="badge">Games</span></div>
-        <p data-i18n="fam_easygame">轻量化桌面原生小游戏合集</p>
-      </a>
-      <a class="family-card" href="https://github.com/davidzhanghui/easyrss">
-        <div class="top"><span>EasyRSS · 轻订</span><span class="badge">RSS</span></div>
-        <p data-i18n="fam_easyrss">本地优先的 RSS / Atom 订阅阅读器</p>
-      </a>
-      <a class="family-card current" href="https://github.com/davidzhanghui/easymail">
-        <div class="top"><span>EasyMail · 轻邮</span><span class="badge" data-i18n="fam_cur">当前产品</span></div>
-        <p data-i18n="fam_easymail">本地优先的多账号 macOS 邮件客户端与归档工具</p>
-      </a>
-      <a class="family-card" href="https://github.com/davidzhanghui/easybar">
-        <div class="top"><span>EasyBar · 轻吧</span><span class="badge">MenuBar</span></div>
-        <p data-i18n="fam_easybar">轻量精致的 macOS 菜单栏工具</p>
-      </a>
-      <a class="family-card" href="https://github.com/davidzhanghui/easylark">
-        <div class="top"><span>EasyLark · 轻雀</span><span class="badge">Desktop</span></div>
-        <p data-i18n="fam_easylark">轻量化桌面效率伴侣</p>
-      </a>
-    </div>
-  </div>
-</section>
-
 <footer>
   <div class="wrap">
     <span>© 2026 EasyMail · 轻邮 contributors · MIT License</span>
@@ -466,6 +422,7 @@ scripts/build.sh       # 打包 dist/轻邮.app 与 DMG</code></pre>
       <a href="https://github.com/davidzhanghui/easymail/issues" data-i18n="ft_issues">反馈</a>
       <a href="https://github.com/davidzhanghui/easymail/blob/main/README.md">README (EN)</a>
       <a href="https://github.com/davidzhanghui/easymail/blob/main/README_ZH.md">中文文档</a>
+      <a href="https://davidzhanghui.github.io/easy-series/" target="_blank" rel="noopener" data-i18n="ft_series">轻系列主页</a>
     </div>
   </div>
 </footer>
@@ -597,10 +554,7 @@ scripts/build.sh       # 打包 dist/轻邮.app 与 DMG</code></pre>
         st2_t: '安装', st2_p: '打开 dmg，把「轻邮.app」拖进「应用程序」。应用暂未公证，若提示「已损坏」，在终端执行一次：',
         st3_t: '添加邮箱', st3_p: '选择服务商（Outlook 支持浏览器 OAuth），填入邮箱与授权码；自定义域会自动查 ISPDB。',
         build_t: '从源码构建', build_p: '需要 macOS 与 Rust（版本由 rust-toolchain.toml 固定）。',
-        fam_title: '「轻系列」家族', fam_sub: '同样克制、本地优先、原生打磨的开源桌面工具系列。',
-        fam_easylib: '本地优先的电子书阅读与书库管理工具', fam_easygame: '轻量化桌面原生小游戏合集', fam_easyrss: '本地优先的 RSS / Atom 订阅阅读器',
-        fam_cur: '当前产品', fam_easymail: '本地优先的多账号 macOS 邮件客户端与归档工具', fam_easybar: '轻量精致的 macOS 菜单栏工具', fam_easylark: '轻量化桌面效率伴侣',
-        ft_issues: '反馈'
+        ft_issues: '反馈', ft_series: '轻系列主页'
       },
       en: {
         brand_zh: 'EasyMail', nav_sandbox: 'Sandbox', nav_video: 'Video', nav_features: 'Features', nav_privacy: 'Privacy', nav_install: 'Install', nav_family: 'Easy Series', nav_download: 'Download v1.2.1',
@@ -640,10 +594,7 @@ scripts/build.sh       # 打包 dist/轻邮.app 与 DMG</code></pre>
         st2_t: 'Install', st2_p: 'Drag 轻邮.app into /Applications. Not notarized yet—if macOS warns it is damaged, run once:',
         st3_t: 'Add Accounts', st3_p: 'Pick a provider (Outlook uses browser OAuth) or enter your domain for automatic ISPDB lookup.',
         build_t: 'Build from Source', build_p: 'Requires macOS and Rust (pinned in rust-toolchain.toml).',
-        fam_title: 'The Easy Series Family', fam_sub: 'A quiet, local-first, native desktop utility suite.',
-        fam_easylib: 'Local-first e-book reader & EPUB/PDF library manager', fam_easygame: 'Lightweight native desktop mini-game suite', fam_easyrss: 'Local-first RSS / Atom feed reader',
-        fam_cur: 'Current App', fam_easymail: 'Local-first multi-account macOS email client & archiver', fam_easybar: 'Lightweight macOS menu bar utility', fam_easylark: 'Lightweight desktop productivity companion',
-        ft_issues: 'Issues'
+        ft_issues: 'Issues', ft_series: 'Easy Series'
       }
     };
 
