@@ -202,7 +202,6 @@ The built-in Client ID is registered in Azure as a "Mobile and desktop applicati
 | --- | --- | --- | --- |
 | **EasyLib** | 轻阅 | Local-first e-book reader & EPUB/PDF library | [davidzhanghui/easylib](https://github.com/davidzhanghui/easylib) |
 | **EasyGame** | 轻游 | Lightweight native mini-game collection | [davidzhanghui/easygame](https://github.com/davidzhanghui/easygame) |
-| **EasyRSS** | 轻订 | Local-first RSS / Atom feed reader | [davidzhanghui/easyrss](https://github.com/davidzhanghui/easyrss) |
 | **EasyMail** | **轻邮** | **Local-first multi-account macOS email client & archiver** | [davidzhanghui/easymail](https://github.com/davidzhanghui/easymail) |
 | **EasyBar** | 轻吧 | Lightweight macOS menu bar utility | [davidzhanghui/easybar](https://github.com/davidzhanghui/easybar) |
 | **EasyLark** | 轻雀 | Lightweight desktop productivity companion | [davidzhanghui/easylark](https://github.com/davidzhanghui/easylark) |

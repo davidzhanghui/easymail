@@ -200,7 +200,6 @@ easymail/
 | --- | --- | --- | --- |
 | **EasyLib** | 轻阅 | 本地优先的电子书阅读与书库管理工具 | [davidzhanghui/easylib](https://github.com/davidzhanghui/easylib) |
 | **EasyGame** | 轻游 | 轻量化桌面原生小游戏合集 | [davidzhanghui/easygame](https://github.com/davidzhanghui/easygame) |
-| **EasyRSS** | 轻订 | 本地优先的 RSS / Atom 订阅阅读器 | [davidzhanghui/easyrss](https://github.com/davidzhanghui/easyrss) |
 | **EasyMail** | **轻邮** | **本地优先的多账号 macOS 邮件客户端与归档工具** | [davidzhanghui/easymail](https://github.com/davidzhanghui/easymail) |
 | **EasyBar** | 轻吧 | 轻量精致的 macOS 菜单栏工具 | [davidzhanghui/easybar](https://github.com/davidzhanghui/easybar) |
 | **EasyLark** | 轻雀 | 轻量化桌面效率伴侣 | [davidzhanghui/easylark](https://github.com/davidzhanghui/easylark) |
