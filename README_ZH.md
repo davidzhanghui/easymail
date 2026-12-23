@@ -194,15 +194,16 @@ easymail/
 - 基于 GPUI 的自绘界面对 VoiceOver 等辅助功能的支持有限（GPUI 尚未提供完整的无障碍树）。
 - 应用暂未公证；主密钥存放在数据目录而不是钥匙串。
 
-## 「轻系列」家族产品
+## 「轻系列」家族产品 · [Easy Series](https://easy-series.zkf15138.workers.dev/)
 
 | 产品 | 中文名 | 定位 | 仓库地址 |
 | --- | --- | --- | --- |
-| **EasyLib** | 轻阅 | 本地优先的电子书阅读与书库管理工具 | [davidzhanghui/easylib](https://github.com/davidzhanghui/easylib) |
-| **EasyGame** | 轻游 | 轻量化桌面原生小游戏合集 | [davidzhanghui/easygame](https://github.com/davidzhanghui/easygame) |
+| **EasyLib** | 轻阅 | 零第三方 Swift 依赖的 iOS/iPadOS 电子书阅读、RSS/AIHOT 与 AI 伴读工作台 | [davidzhanghui/easylib](https://github.com/davidzhanghui/easylib) |
+| **EasyBook** | 轻书 | 42 本经典、777 篇问题导向深度拆书静态文库 | [davidzhanghui/easybook](https://github.com/davidzhanghui/easybook) |
+| **EasyGame** | 轻游 | 31 款零依赖经典小游戏合集（Web & Tauri v2 桌面端） | [davidzhanghui/easygame](https://github.com/davidzhanghui/easygame) |
 | **EasyMail** | **轻邮** | **本地优先的多账号 macOS 邮件客户端与归档工具** | [davidzhanghui/easymail](https://github.com/davidzhanghui/easymail) |
-| **EasyBar** | 轻吧 | 轻量精致的 macOS 菜单栏工具 | [davidzhanghui/easybar](https://github.com/davidzhanghui/easybar) |
-| **EasyLark** | 轻雀 | 轻量化桌面效率伴侣 | [davidzhanghui/easylark](https://github.com/davidzhanghui/easylark) |
+| **EasyBar** | 轻吧 | macOS 划词工具条与十二合一桌面工作台（Pure Swift） | [davidzhanghui/easybar](https://github.com/davidzhanghui/easybar) |
+| **EasyLark** | 轻雀 | 纯本地块级文档编辑器，集成画板、草图、电子表格与多维表 | [davidzhanghui/easylark](https://github.com/davidzhanghui/easylark) |
 
 ## 参与贡献与文档
 

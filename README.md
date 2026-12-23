@@ -196,15 +196,16 @@ The built-in Client ID is registered in Azure as a "Mobile and desktop applicati
 - GPUI custom rendering currently has limited VoiceOver / accessibility tree support.
 - The macOS bundle is not Apple-notarized yet, and `master.key` resides in the data directory rather than macOS Keychain.
 
-## Easy Series · 轻系列家族
+## Easy Series · [轻系列家族](https://easy-series.zkf15138.workers.dev/)
 
 | Product | Chinese | Positioning | Repository |
 | --- | --- | --- | --- |
-| **EasyLib** | 轻阅 | Local-first e-book reader & EPUB/PDF library | [davidzhanghui/easylib](https://github.com/davidzhanghui/easylib) |
-| **EasyGame** | 轻游 | Lightweight native mini-game collection | [davidzhanghui/easygame](https://github.com/davidzhanghui/easygame) |
+| **EasyLib** | 轻阅 | Zero-dependency native iOS/iPadOS e-book reader, RSS/AIHOT & AI companion | [davidzhanghui/easylib](https://github.com/davidzhanghui/easylib) |
+| **EasyBook** | 轻书 | 42 classics, 777 question-driven deep book teardowns (static HTML) | [davidzhanghui/easybook](https://github.com/davidzhanghui/easybook) |
+| **EasyGame** | 轻游 | 31 zero-dependency classic mini-games (Web & Tauri v2 desktop) | [davidzhanghui/easygame](https://github.com/davidzhanghui/easygame) |
 | **EasyMail** | **轻邮** | **Local-first multi-account macOS email client & archiver** | [davidzhanghui/easymail](https://github.com/davidzhanghui/easymail) |
-| **EasyBar** | 轻吧 | Lightweight macOS menu bar utility | [davidzhanghui/easybar](https://github.com/davidzhanghui/easybar) |
-| **EasyLark** | 轻雀 | Lightweight desktop productivity companion | [davidzhanghui/easylark](https://github.com/davidzhanghui/easylark) |
+| **EasyBar** | 轻吧 | macOS selection toolbar & 12-in-1 desktop Deck (Pure Swift) | [davidzhanghui/easybar](https://github.com/davidzhanghui/easybar) |
+| **EasyLark** | 轻雀 | Local-first block editor with boards, sketches, sheets & databases | [davidzhanghui/easylark](https://github.com/davidzhanghui/easylark) |
 
 ## Contributing & Docs
 
